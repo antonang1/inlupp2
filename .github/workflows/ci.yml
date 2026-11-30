@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installera beroenden
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcunit1-dev valgrind gcc make
+
+      - name: Kör tester (alla sviter, med valgrind)
+          run: make test
+
+      - name: Skapa coverage-rapport
+        if: always()
+        run: |
+          mkdir -p coverage
+          gcov -o src src/backend/*.c > coverage/gcov.txt || true
+
+      - name: Ladda upp rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
