@@ -590,15 +590,12 @@ int main() {
       CU_cleanup_registry();
       return CU_get_error();
     }
+    CU_basic_set_mode(CU_BRM_NORMAL);
+    CU_basic_run_tests();
 
-  // Set the running mode. Use CU_BRM_VERBOSE for maximum output.
-  // Use CU_BRM_NORMAL to only print errors and a summary
-  CU_basic_set_mode(CU_BRM_NORMAL);
-  
-  // This is where the tests are actually run!
-  CU_basic_run_tests();
+    unsigned int failures = CU_get_number_of_failures();
 
-  // Tear down CUnit before exiting
-  CU_cleanup_registry();
-  return CU_get_error();
+    CU_cleanup_registry();
+
+    return failures > 0 ? 1 : 0;
 }
