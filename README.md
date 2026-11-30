@@ -206,4 +206,4 @@ three tables, the tables own their values through their destroy
 callbacks, and every item owns its own list of storage location
 pointers. Whoever gets an array back owns only the array: list_shelves
 returns an array that the caller frees, but the storage locations
-themselves belong to the store and must not be freed.
+themselves belong to the store and must not be freed.Testar CI
