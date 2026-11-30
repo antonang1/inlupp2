@@ -81,7 +81,12 @@ void test_cart_create(void)
     {
         CU_ASSERT_EQUAL(cart->id, 1);
         CU_ASSERT_PTR_NOT_NULL(cart->items);
-        CU_ASSERT_EQUAL(ioopm_hash_table_size(cart->items), 0);
+
+/// HÄR GÖR JAG ETT MEDVETET FEL!!!! det ska stå: 
+
+        //CU_ASSERT_EQUAL(ioopm_hash_table_size(cart->items), 0);
+        //Jag ändrar till 1
+        CU_ASSERT_EQUAL(ioopm_hash_table_size(cart->items), 1);
 
         ioopm_hash_table_destroy(cart->items);
         free(cart);
@@ -911,7 +916,9 @@ int main()
     CU_basic_set_mode(CU_BRM_NORMAL);
     CU_basic_run_tests();
 
+    unsigned int failures = CU_get_number_of_failures();
+
     CU_cleanup_registry();
 
-    return CU_get_error();
+    return failures > 0 ? 1 : 0;
 }
