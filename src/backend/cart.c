@@ -3,7 +3,7 @@
 #include "merch.h"
 #include "stock.h"
 
-//Hej
+//Hej hej hej
 
 // OWNERSHIP: ioopm_cart_create allocate memory but is not responsible for freeing it
 cart_t *ioopm_cart_create(size_t id)
